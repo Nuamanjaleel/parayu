@@ -1,0 +1,14 @@
+services:
+  parayu:
+    build: .
+    image: parayu:latest
+    container_name: parayu
+    ports:
+      - "3000:3000"
+    environment:
+      # Optional. Leave empty and the app still starts and works with the built-in parser.
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - GROQ_LLM_MODEL=${GROQ_LLM_MODEL:-llama-3.3-70b-versatile}
+      - GROQ_STT_MODEL=${GROQ_STT_MODEL:-whisper-large-v3}
+      - PORT=3000
+    restart: unless-stopped

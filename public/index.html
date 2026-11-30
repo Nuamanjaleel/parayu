@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ml">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7c2d12">
+  <meta name="description" content="Parayu — a Malayalam voice ledger for kirana shops. Speak the sale, hear it read back, say ശരി.">
+  <title>Parayu · പറയൂ</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">പ</span>
+      <div>
+        <h1>പറയൂ <small>Parayu</small></h1>
+        <p class="sub">ശബ്ദം കൊണ്ട് ബാക്കി പുസ്തകം</p>
+      </div>
+    </div>
+    <span id="aiChip" class="chip" title="AI status">…</span>
+  </header>
+
+  <div id="banner" class="banner" role="status" hidden></div>
+
+  <main id="main">
+    <section class="convo" aria-live="polite">
+      <p id="heard" class="heard">മൈക്ക് അമർത്തി പറയൂ — ഉദാ: “സുമയ്ക്ക് രണ്ട് കിലോ അരി ബാക്കി”</p>
+      <div id="reply" class="reply">നമസ്കാരം! എന്ത് എഴുതണം?</div>
+      <div id="card" class="card" hidden></div>
+      <div id="options" class="options"></div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="dues" aria-selected="true">ബാക്കി<span>Dues</span></button>
+      <button role="tab" data-tab="stock" aria-selected="false">സ്റ്റോക്ക്<span>Stock</span></button>
+      <button role="tab" data-tab="history" aria-selected="false">ചരിത്രം<span>History</span></button>
+    </nav>
+    <section id="tabpanel" class="panel" role="tabpanel"></section>
+
+    <section id="tap" class="tap" hidden>
+      <h2>ടാപ്പ് ചെയ്ത് ചേർക്കുക <span>Tap entry</span></h2>
+      <p class="hint">ആളെയും സാധനങ്ങളും തിരഞ്ഞെടുക്കൂ. ചേർക്കുന്നതിന് മുൻപ് ഉറപ്പിക്കാൻ ചോദിക്കും.</p>
+      <div id="tapCustomers" class="chips"></div>
+      <div id="tapItems" class="steppers"></div>
+      <div class="row">
+        <button id="tapSubmit" class="btn primary" disabled>ബാക്കിയിൽ ചേർക്കുക</button>
+        <button id="tapClose" class="btn ghost">അടയ്ക്കുക</button>
+      </div>
+    </section>
+
+    <details id="demo" class="demo">
+      <summary>ഡെമോ / Try without a mic</summary>
+      <p class="hint">Each button sends a sentence through the same voice pipeline. Run them top to bottom for the full flow.</p>
+      <div id="demoList" class="demo-list"></div>
+      <form id="typeForm" class="type-form" autocomplete="off">
+        <input id="typeInput" type="text" lang="ml" placeholder="ടൈപ്പ് ചെയ്യൂ / type any sentence" aria-label="Type a sentence">
+        <button class="btn primary" type="submit">അയക്കുക</button>
+      </form>
+      <label class="toggle"><input type="checkbox" id="autoListen" checked> ചോദ്യം കഴിഞ്ഞാൽ താനെ കേൾക്കുക <span>(auto-listen after a question)</span></label>
+      <label class="toggle"><input type="checkbox" id="useWhisper"> Groq Whisper ശബ്ദം <span>(server speech-to-text, needs key)</span></label>
+      <button id="resetBtn" class="btn ghost small" type="button">ഡെമോ ഡാറ്റ റീസെറ്റ് / Reset demo data</button>
+    </details>
+  </main>
+
+  <footer class="dock">
+    <button id="tapBtn" class="dock-btn" aria-label="Tap entry">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v2H4zm0 6h16v2H4zm0 6h10v2H4z"/></svg>
+      <span>ടാപ്പ്</span>
+    </button>
+    <button id="mic" class="mic" aria-label="Speak (മൈക്ക്)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z"/></svg>
+    </button>
+    <button id="kbBtn" class="dock-btn" aria-label="Type or demo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zm2 2v2h2V8zm4 0v2h2V8zm4 0v2h2V8zm4 0v2h2V8zM5 12v2h2v-2zm4 0v2h6v-2zm8 0v2h2v-2z"/></svg>
+      <span>ഡെമോ</span>
+    </button>
+  </footer>
+
+  <script src="/js/parser.js"></script>
+  <script src="/js/engine.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
