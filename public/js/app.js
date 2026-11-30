@@ -202,7 +202,7 @@
     rec = new SR();
     rec.lang = 'ml-IN'; rec.interimResults = true; rec.maxAlternatives = 3; rec.continuous = false;
     let finalText = '', conf = 1, gotFinal = false;
-    const silenceTimer = setTimeout(() => { try { rec.stop(); } catch (e) {} }, 9000);
+    const silenceTimer = setTimeout(() => { try { rec.stop(); } catch (e) { } }, 9000);
     rec.onstart = () => setListening(true);
     rec.onresult = ev => {
       let interim = '';
@@ -226,15 +226,15 @@
       setListening(false);
       if (finalText.trim()) {
         // Chrome reports 0 when it has no confidence score; only a real low score triggers a retry.
-        if (conf > 0 && conf < 0.6) return heardNothing();
-        run(finalText.trim(), 'voice');
+        const p = window.ParayuParser.parse(finalText, engine.data);
+        if (conf > 0 && conf < 0.6 && ['unknown', 'empty'].includes(p.intent)) return heardNothing(); run(finalText.trim(), 'voice');
       } else if (!gotFinal) heardNothing();
     };
     try { rec.start(); } catch (e) { setListening(false); }
   }
 
   function stopListening() {
-    if (rec) { try { rec.stop(); } catch (e) {} }
+    if (rec) { try { rec.stop(); } catch (e) { } }
     if (mediaRec && mediaRec.state === 'recording') mediaRec.stop();
   }
 
@@ -375,7 +375,7 @@
   }).catch(() => { ui.aiChip.textContent = 'AI: offline'; $('useWhisper').disabled = true; });
 
   if (!window.isSecureContext) setBanner('https', 'മൈക്കിന് HTTPS വേണം (or open via localhost).', true);
-  if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('/sw.js').catch(() => { });
 
   renderTab();
 })();
